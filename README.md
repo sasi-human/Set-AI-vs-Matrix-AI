@@ -9,13 +9,12 @@ To keep it fair, every model was constrained to roughly the same small parameter
 
 ## What Happened
 
-| Model | Params | Test Accuracy | 20k-Jet Latency | Shuffle Shift | Collinear Split Drift |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Native Set AI** (`ParticleFlowSetNet`) | 33,409 | **83.65%** | 2,441.2 ms | `0.00000018` | **`0.0228`** |
-| **Matrix-to-Set** (`CanonicalSortedMLP`) | 33,345 | **85.25%** | **87.3 ms** | `0.00000001` | `0.0929` |
-| **Raw 2D Image CNN** (`32x32` grid) | 21,443 | **84.94%** | 5,057.6 ms | `0.00000000` | Grid-dependent |
-| **Raw Matrix MLP** (Unsorted) | 33,345 | 68.97% | **13.4 ms** | `0.8003` | `0.0402` |
-
+| Model | Parameters | Test Accuracy | Inference Time (20k Jets) | Shuffle Shift | Collinear Split Drift | Physics Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Native Set AI** (`ParticleFlowSetNet`) | 33,409 | 83.65% | 2,441.2 ms | `0.00000018` | `0.0228` | Best physical stability & low RAM (0.8 MB) |
+| **Matrix-to-Set** (`CanonicalSortedMLP`) | 33,345 | **85.25%** | **87.3 ms** | `0.00000001` | `0.0929` | Fastest accurate model, fragile to splits |
+| **Raw 2D Image CNN** (`32x32` grid) | 21,443 | 84.94% | 5,057.6 ms | `0.00000000` | Grid-based | Accurate, but 58x slower due to empty pixels |
+| **Raw Matrix MLP** (Unsorted) | 33,345 | 68.97% | 13.4 ms | `0.8003` | `0.0402` | Fails unordered set symmetry |
 ## A Few Takeaways From the Runs
 
 * **Order matters more than raw parameter count.** Feeding an unsorted particle list into a standard MLP topped out at **68.97%** because the weights kept trying to memorize row positions. Simply sorting the particles by transverse momentum ($p_T$) before feeding them into the exact same MLP jumped accuracy to **85.25%**—and ran 20,000 jets in just **87.3 ms** thanks to dense matrix math.
