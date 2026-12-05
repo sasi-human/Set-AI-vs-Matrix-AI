@@ -1,4 +1,3 @@
-```markdown
 # Set AI vs. Matrix AI: Testing Physics Symmetries in LHC Jet Tagging
 
 Most neural networks expect data to arrive in a tidy, fixed-size grid—like an image or a padded table. Particle collisions at the Large Hadron Collider don't work like that. Every collision creates a messy, unordered cloud of particles with a different size each time.
@@ -27,19 +26,17 @@ To keep the comparison fair, every model was constrained to roughly the same sma
 The trained `.pt` checkpoints are included directly in this repo (each is ~90–135 KB), so you can run the benchmark without retraining from scratch.
 
 1. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+
+        pip install -r requirements.txt
 
 2. **Download and preprocess the CERN Top Tagging dataset (100k jets):**
-   ```bash
-   python build_files.py
-   ```
+
+        python build_files.py
+
    *(This downloads the raw HDF5 file and generates `set_dataset.npz` and `tensor_dataset.npz` locally.)*
 
 3. **Run the 4-way benchmark:**
-   ```bash
-   python benchmark_all.py
-   ```
+
+        python benchmark_all.py
 
 If you want to retrain any of the models yourself, the individual training scripts (`train_set_ai.py`, `train_matrix_to_set.py`, and `train_tensor_ai.py`) are ready to run out of the box.
