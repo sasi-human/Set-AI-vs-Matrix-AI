@@ -1,6 +1,6 @@
 # Set AI vs. Matrix AI: Testing Physics Symmetries in LHC Jet Tagging
 
-Most neural networks expect data to arrive in a tidy, fixed-size grid—like an image or a padded table. Particle collisions at the Large Hadron Collider don't work like that. Every collision creates a messy, unordered cloud of particles with a different size each time.
+Most neural networks expect data to arrive in a tidy, fixed-size grid like an image or a padded table. Particle collisions at the Large Hadron Collider don't work like that. Every collision creates a messy, unordered cloud of particles with a different size each time.
 
 I built this project to test a simple question on 100,000 simulated top-quark and QCD jets: **what happens when you force particle data into standard tensors versus letting a network process it natively as a set?**
 
