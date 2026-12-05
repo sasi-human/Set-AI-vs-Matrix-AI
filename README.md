@@ -18,8 +18,8 @@ To keep the comparison fair, every model was constrained to roughly the same sma
 ### A Few Takeaways From the Runs
 
 * **Order matters more than raw parameter count.** Feeding an unsorted particle list into a standard MLP topped out at **68.97%** because the weights kept trying to memorize row positions. Simply sorting the particles by transverse momentum ($p_T$) before feeding them into the exact same MLP jumped accuracy to **85.25%**—and ran 20,000 jets in just **87.3 ms** thanks to dense matrix math.
-* **Sorting is fast, but fragile to real physics.** In quantum chromodynamics, a high-energy quark can radiate a collinear gluon and split into two particles carrying half the momentum each. When I simulated that split, the $p_T$-sorted Matrix-to-Set model shifted every lower particle up a row, causing a **9.29%** average probability swing. The Native Set AI stayed **4x steadier** (`0.0228` drift).
-* **Sparsity wastes compute.** Turning jets into $32 \times 32$ images gave solid accuracy (**84.94%**), but more than 97% of the pixels were empty zeros—making the 2D CNN nearly **58x slower** on CPU than the sorted MLP. Meanwhile, the Native Set AI ran directly on the active particles using only **0.8 MB** of peak Python RAM.
+* **Sorting is fast, but fragile to real physics.** In quantum chromodynamics, a high-energy quark can radiate a collinear gluon and split into two particles carrying half the momentum each. When I simulated that split, the p<sub>T</sub>-sorted Matrix-to-Set model shifted every lower particle up a row, causing a **9.29%** average probability swing. The Native Set AI stayed **4x steadier** (`0.0228` drift).
+* **Sparsity wastes compute.** Turning jets into 32 x 32 images gave solid accuracy (**84.94%**), but more than 97% of the pixels were empty zeros—making the 2D CNN nearly **58x slower** on CPU than the sorted MLP. Meanwhile, the Native Set AI ran directly on the active particles using only **0.8 MB** of peak Python RAM.
 
 ## Running It Yourself
 
